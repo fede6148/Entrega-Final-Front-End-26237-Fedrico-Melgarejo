@@ -3,6 +3,8 @@
    Maneja toda la interactividad de la página:
    1. Carga de productos con fetch (API REST)
    2. Filtros por colección
+   3. Carrito de compras (localStorage, cantidades, total)
+   4. Compra simulada
    6. Menú mobile y mensajes al usuario
 ========================================================= */
 
@@ -14,6 +16,8 @@ const API_URL = "https://my-json-server.typicode.com/fede6148/Entrega-Final-Fron
 
 // Respaldo: el mismo db.json servido junto a la página (por si la API no responde).
 const API_RESPALDO = "db.json";
+
+const CLAVE_CARRITO = "zuripantis-carrito";
 
 const NOMBRES_CATEGORIA = {
     adulta: "Mujer adulta",
@@ -32,6 +36,7 @@ const formatoPrecio = new Intl.NumberFormat("es-AR", {
 
 // ---------- ESTADO ----------
 let productos = [];          // lo que devuelve la API
+let carrito = cargarCarrito(); // lo que el usuario fue agregando
 let filtroActual = "todos";
 
 
@@ -41,6 +46,19 @@ const estadoProductos = document.getElementById("estado-productos");
 const botonesFiltro = document.querySelectorAll(".filtro");
 const linksCategoria = document.querySelectorAll(".categoria a[data-filtro]");
 
+const dialogCarrito = document.getElementById("carrito");
+const botonAbrirCarrito = document.getElementById("carrito-abrir");
+const botonCerrarCarrito = document.getElementById("carrito-cerrar");
+const contador = document.getElementById("carrito-contador");
+const listaCarrito = document.getElementById("carrito-lista");
+const textoVacio = document.getElementById("carrito-vacio");
+const totalCarrito = document.getElementById("carrito-total");
+const botonComprar = document.getElementById("carrito-comprar");
+const botonVaciar = document.getElementById("carrito-vaciar");
+
+const modalCompra = document.getElementById("modal-compra");
+const modalDetalle = document.getElementById("modal-detalle");
+const botonCerrarModal = document.getElementById("modal-cerrar");
 
 const toast = document.getElementById("toast");
 
@@ -129,6 +147,13 @@ function mostrarProductos() {
     });
 }
 
+// Un solo listener para todos los botones "Agregar" (delegación de eventos)
+listaProductos.addEventListener("click", (evento) => {
+    const boton = evento.target.closest(".boton-agregar");
+    if (!boton) return;
+
+    agregarAlCarrito(Number(boton.dataset.id));
+});
 
 
 /* =========================================================
@@ -155,6 +180,203 @@ botonesFiltro.forEach((boton) => {
 linksCategoria.forEach((link) => {
     link.addEventListener("click", () => aplicarFiltro(link.dataset.filtro));
 });
+
+
+/* =========================================================
+   3. CARRITO
+========================================================= */
+
+function cargarCarrito() {
+    try {
+        return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function guardarCarrito() {
+    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+}
+
+function agregarAlCarrito(id) {
+    const producto = productos.find((p) => p.id === id);
+    if (!producto) return;
+
+    const existente = carrito.find((item) => item.id === id);
+
+    if (existente) {
+        existente.cantidad++;
+    } else {
+        carrito.push({
+            id: producto.id,
+            nombre: producto.nombre,
+            precio: producto.precio,
+            imagen: producto.imagen,
+            cantidad: 1
+        });
+    }
+
+    actualizarCarrito();
+    mostrarMensaje(`¡Sumaste ${producto.nombre} al carrito!`);
+
+    // Pequeña animación del contador
+    contador.classList.remove("pop");
+    void contador.offsetWidth; // reinicia la animación
+    contador.classList.add("pop");
+}
+
+function cambiarCantidad(id, nuevaCantidad) {
+    const item = carrito.find((i) => i.id === id);
+    if (!item) return;
+
+    if (nuevaCantidad < 1) {
+        eliminarDelCarrito(id);
+        return;
+    }
+
+    item.cantidad = Math.min(nuevaCantidad, 99);
+    actualizarCarrito();
+}
+
+function eliminarDelCarrito(id) {
+    const item = carrito.find((i) => i.id === id);
+    carrito = carrito.filter((i) => i.id !== id);
+    actualizarCarrito();
+
+    if (item) {
+        mostrarMensaje(`Quitaste ${item.nombre} del carrito`);
+    }
+    // Si se borró el botón que tenía el foco, lo devolvemos al panel
+    botonCerrarCarrito.focus();
+}
+
+function vaciarCarrito() {
+    carrito = [];
+    actualizarCarrito();
+}
+
+function cantidadTotal() {
+    return carrito.reduce((suma, item) => suma + item.cantidad, 0);
+}
+
+function importeTotal() {
+    return carrito.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
+}
+
+// Guarda y vuelve a dibujar todo lo que depende del carrito
+function actualizarCarrito() {
+    guardarCarrito();
+
+    contador.textContent = cantidadTotal();
+    totalCarrito.textContent = formatoPrecio.format(importeTotal());
+
+    const vacio = carrito.length === 0;
+    textoVacio.hidden = !vacio;
+    botonComprar.disabled = vacio;
+    botonVaciar.hidden = vacio;
+
+    listaCarrito.innerHTML = "";
+
+    carrito.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "item-carrito";
+        li.dataset.id = item.id;
+
+        li.innerHTML = `
+            <img src="${item.imagen}" alt="">
+            <div>
+                <p class="item-nombre">${item.nombre}</p>
+                <p class="item-precio">${formatoPrecio.format(item.precio)} c/u</p>
+                <div class="cantidad">
+                    <button type="button" data-accion="restar" aria-label="Restar una unidad de ${item.nombre}">−</button>
+                    <input type="number" min="1" max="99" value="${item.cantidad}"
+                        aria-label="Cantidad de ${item.nombre}">
+                    <button type="button" data-accion="sumar" aria-label="Sumar una unidad de ${item.nombre}">+</button>
+                </div>
+                <p class="item-subtotal">Subtotal: ${formatoPrecio.format(item.precio * item.cantidad)}</p>
+            </div>
+            <button type="button" class="item-eliminar" data-accion="eliminar" aria-label="Eliminar ${item.nombre} del carrito">✕</button>
+        `;
+
+        listaCarrito.appendChild(li);
+    });
+}
+
+// Botones +, − y eliminar dentro del carrito
+listaCarrito.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("button[data-accion]");
+    if (!boton) return;
+
+    const id = Number(boton.closest(".item-carrito").dataset.id);
+    const item = carrito.find((i) => i.id === id);
+    const accion = boton.dataset.accion;
+
+    if (accion === "sumar") {
+        cambiarCantidad(id, item.cantidad + 1);
+        enfocarControl(id, "sumar");
+    } else if (accion === "restar") {
+        cambiarCantidad(id, item.cantidad - 1);
+        enfocarControl(id, "restar");
+    } else if (accion === "eliminar") {
+        eliminarDelCarrito(id);
+    }
+});
+
+// Edición manual de la cantidad escribiendo en el input
+listaCarrito.addEventListener("change", (evento) => {
+    if (!evento.target.matches("input[type='number']")) return;
+
+    const id = Number(evento.target.closest(".item-carrito").dataset.id);
+    const valor = parseInt(evento.target.value, 10);
+
+    cambiarCantidad(id, Number.isNaN(valor) ? 1 : valor);
+});
+
+// Al redibujar el carrito se pierde el foco: lo devolvemos al mismo botón
+function enfocarControl(id, accion) {
+    const boton = listaCarrito.querySelector(`[data-id="${id}"] [data-accion="${accion}"]`);
+    if (boton) boton.focus();
+}
+
+// Abrir y cerrar el panel del carrito
+botonAbrirCarrito.addEventListener("click", () => dialogCarrito.showModal());
+botonCerrarCarrito.addEventListener("click", () => dialogCarrito.close());
+
+// Click afuera del panel (en el fondo oscuro) lo cierra
+dialogCarrito.addEventListener("click", (evento) => {
+    if (evento.target === dialogCarrito) dialogCarrito.close();
+});
+
+botonVaciar.addEventListener("click", () => {
+    vaciarCarrito();
+    mostrarMensaje("Carrito vacío");
+    botonCerrarCarrito.focus();
+});
+
+
+/* =========================================================
+   4. COMPRA SIMULADA
+========================================================= */
+
+botonComprar.addEventListener("click", () => {
+    if (carrito.length === 0) {
+        mostrarMensaje("Tu carrito está vacío");
+        return;
+    }
+
+    const unidades = cantidadTotal();
+    const total = formatoPrecio.format(importeTotal());
+
+    modalDetalle.textContent =
+        `Compraste ${unidades} ${unidades === 1 ? "producto" : "productos"} por ${total}. ` +
+        "Te vamos a contactar para coordinar la entrega. (Compra simulada)";
+
+    vaciarCarrito();
+    dialogCarrito.close();
+    modalCompra.showModal();
+});
+
+botonCerrarModal.addEventListener("click", () => modalCompra.close());
 
 
 /* =========================================================
@@ -209,4 +431,5 @@ function mostrarMensaje(texto) {
 /* =========================================================
    INICIO
 ========================================================= */
+actualizarCarrito();  // muestra lo guardado en localStorage
 cargarProductos();    // trae los productos de la API
