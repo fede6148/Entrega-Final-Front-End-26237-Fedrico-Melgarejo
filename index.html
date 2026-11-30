@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO básico -->
+    <title>ZURIPANTIS | Ropa interior femenina con estilo pop</title>
+    <meta name="description" content="ZURIPANTIS: tienda online de ropa interior femenina. Bombachas, culottes y tops para mujer adulta, plus size, juvenil e infantil. Comodidad, color y estilo.">
+    <meta name="keywords" content="ropa interior femenina, lencería, bombachas, culottes, plus size, tienda online, ZURIPANTIS">
+    <meta name="author" content="Federico Melgarejo">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f72573">
+
+    <!-- Open Graph (vista previa al compartir el link) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ZURIPANTIS | Comodidad con tu estilo">
+    <meta property="og:description" content="Ropa interior femenina con color, comodidad y mucha personalidad.">
+    <meta property="og:image" content="assets/img/cartelera/og-image.jpg">
+    <meta property="og:locale" content="es_AR">
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- JavaScript (defer: se ejecuta cuando el HTML ya está cargado) -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Accesibilidad: saltar directo al contenido con el teclado -->
+    <a href="#contenido" class="saltar-contenido">Saltar al contenido</a>
+
+    <!-- =====================================================
+         HEADER + NAV
+    ====================================================== -->
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="#inicio" class="logo" aria-label="ZURIPANTIS, ir al inicio">ZURIPANTIS</a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-expanded="false" aria-controls="nav-lista" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <ul class="nav-lista" id="nav-lista">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#resenas">Reseñas</a></li>
+                    <li><a href="#nosotras">Nosotras</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <button class="carrito-boton" id="carrito-abrir" type="button" aria-haspopup="dialog" aria-controls="carrito">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26">
+                    <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="20" r="1.6" fill="currentColor"/>
+                    <circle cx="17" cy="20" r="1.6" fill="currentColor"/>
+                </svg>
+                <span class="sr-only">Carrito:</span>
+                <span class="carrito-contador" id="carrito-contador">0</span>
+                <span class="sr-only">productos</span>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+    <main id="contenido">
+
+        <!-- HERO -->
+        <section id="inicio" class="hero" aria-labelledby="hero-titulo">
+            <div class="contenedor hero-contenido">
+
+                <div class="hero-texto">
+                    <span class="etiqueta">NUEVA COLECCIÓN 2026</span>
+                    <h1 id="hero-titulo">COMODIDAD <span>CON TU ESTILO</span></h1>
+                    <p>Ropa interior pensada para acompañarte todos los días con comodidad, color y mucha personalidad.</p>
+                    <a href="#productos" class="boton">VER PRODUCTOS</a>
+                </div>
+
+                <div class="hero-imagen">
+                    <img src="assets/img/cartelera/hero.webp" width="900" height="900"
+                        alt="Afiche pop-art de ZURIPANTIS con bombachas, tops y conjuntos de colores sobre fondo rosa">
+                    <span class="globo" aria-hidden="true">¡POW!</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CATEGORÍAS (filtran los productos) -->
+        <section class="categorias" aria-labelledby="categorias-titulo">
+            <div class="contenedor">
+                <h2 class="titulo-seccion" id="categorias-titulo">ELEGÍ TU COLECCIÓN</h2>
+
+                <ul class="categorias-lista">
+                    <li class="categoria categoria-rosa">
+                        <h3>Mujer adulta</h3>
+                        <a href="#productos" data-filtro="adulta">Ver colección</a>
+                    </li>
+                    <li class="categoria categoria-turquesa">
+                        <h3>Plus size</h3>
+                        <a href="#productos" data-filtro="plus">Ver colección</a>
+                    </li>
+                    <li class="categoria categoria-amarilla">
+                        <h3>Juvenil</h3>
+                        <a href="#productos" data-filtro="juvenil">Ver colección</a>
+                    </li>
+                    <li class="categoria categoria-lila">
+                        <h3>Infantil</h3>
+                        <a href="#productos" data-filtro="infantil">Ver colección</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- PRODUCTOS (Flexbox, se cargan con fetch desde la API) -->
+        <section id="productos" class="productos" aria-labelledby="productos-titulo">
+            <div class="contenedor">
+                <h2 class="titulo-seccion" id="productos-titulo">PRODUCTOS</h2>
+
+                <div class="filtros" role="group" aria-label="Filtrar productos por colección">
+                    <button type="button" class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="filtro" data-filtro="adulta" aria-pressed="false">Mujer adulta</button>
+                    <button type="button" class="filtro" data-filtro="plus" aria-pressed="false">Plus size</button>
+                    <button type="button" class="filtro" data-filtro="juvenil" aria-pressed="false">Juvenil</button>
+                    <button type="button" class="filtro" data-filtro="infantil" aria-pressed="false">Infantil</button>
+                </div>
+
+                <p class="estado-productos" id="estado-productos" role="status">Cargando productos…</p>
+
+                <div class="productos-lista" id="productos-lista"></div>
+            </div>
+        </section>
+
+
+        <!-- RESEÑAS (Grid) -->
+        <section id="resenas" class="resenas" aria-labelledby="resenas-titulo">
+            <div class="contenedor">
+                <h2 class="titulo-seccion" id="resenas-titulo">LO QUE DICEN NUESTRAS CLIENTAS</h2>
+                <p class="nota-seccion">Reseñas de ejemplo (proyecto educativo).</p>
+
+                <div class="resenas-grid">
+                    <article class="resena resena-destacada">
+                        <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+                        <blockquote>
+                            <p>“La calidad es excelente y el calce es súper cómodo. Ya voy por mi tercer pedido, ¡me encantó!”</p>
+                        </blockquote>
+                        <p class="resena-autora">— Sofía, Palermo</p>
+                    </article>
+
+                    <article class="resena">
+                        <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+                        <blockquote>
+                            <p>“Los colores son hermosos y el pedido llegó rapidísimo.”</p>
+                        </blockquote>
+                        <p class="resena-autora">— Martina, Quilmes</p>
+                    </article>
+
+                    <article class="resena">
+                        <p class="estrellas" aria-label="4 de 5 estrellas">★★★★☆</p>
+                        <blockquote>
+                            <p>“Por fin encontré talles grandes que no son aburridos.”</p>
+                        </blockquote>
+                        <p class="resena-autora">— Valeria, Morón</p>
+                    </article>
+
+                    <article class="resena">
+                        <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+                        <blockquote>
+                            <p>“Modelos lindos y cómodos para usar todos los días.”</p>
+                        </blockquote>
+                        <p class="resena-autora">— Camila, Caballito</p>
+                    </article>
+
+                    <article class="resena">
+                        <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+                        <blockquote>
+                            <p>“Le compré a mi hija la línea juvenil y quedó feliz.”</p>
+                        </blockquote>
+                        <p class="resena-autora">— Laura, Lanús</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MULTIMEDIA: imagen + iframe de mapa -->
+        <section id="nosotras" class="multimedia" aria-labelledby="multimedia-titulo">
+            <div class="contenedor">
+                <h2 class="titulo-seccion" id="multimedia-titulo">CONOCÉ ZURIPANTIS</h2>
+
+                <div class="multimedia-contenido">
+                    <figure class="multimedia-figura">
+                        <img src="assets/img/cartelera/proximamente.webp" width="800" height="800" loading="lazy"
+                            alt="Afiche de ZURIPANTIS anunciando próximas novedades, con prendas de colores alrededor de un reloj">
+                        <figcaption>¡Próximamente más novedades!</figcaption>
+                    </figure>
+
+                    <div class="multimedia-texto">
+                        <h3>Comodidad con tu estilo</h3>
+                        <p>Somos un emprendimiento familiar. Elegimos cada prenda pensando en que sea cómoda, durable y con mucha onda.</p>
+                        <p>Hacemos entregas en <strong>CABA y AMBA</strong>.</p>
+
+                        <div class="mapa">
+                            <iframe
+                                src="https://www.google.com/maps?q=Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=10&output=embed"
+                                title="Mapa de la zona de entregas: Ciudad de Buenos Aires y AMBA"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTACTO (Formspree + validación JS + Media Queries) -->
+        <section id="contacto" class="contacto" aria-labelledby="contacto-titulo">
+            <div class="contenedor">
+                <div class="contacto-contenido">
+
+                    <div class="contacto-info">
+                        <span class="etiqueta">CONTACTANOS</span>
+                        <h2 id="contacto-titulo">¿TENÉS ALGUNA CONSULTA?</h2>
+                        <p>Escribinos y te respondemos lo antes posible.</p>
+                    </div>
+
+                    <form class="formulario" id="form-contacto" action="https://formspree.io/f/xeaeeekd" method="POST" novalidate>
+
+                        <div class="campo">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre"
+                                autocomplete="name" required minlength="2" aria-describedby="error-nombre">
+                            <p class="error" id="error-nombre" aria-live="polite"></p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="tunombre@email.com"
+                                autocomplete="email" required aria-describedby="error-email">
+                            <p class="error" id="error-email" aria-live="polite"></p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu consulta..."
+                                required minlength="10" aria-describedby="error-mensaje"></textarea>
+                            <p class="error" id="error-mensaje" aria-live="polite"></p>
+                        </div>
+
+                        <button type="submit" class="boton" id="form-enviar">ENVIAR MENSAJE</button>
+
+                        <p class="form-estado" id="form-estado" role="status"></p>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         CARRITO (panel lateral)
+    ====================================================== -->
+    <dialog class="carrito" id="carrito" aria-labelledby="carrito-titulo">
+        <div class="carrito-cabecera">
+            <h2 id="carrito-titulo">TU CARRITO</h2>
+            <button type="button" class="cerrar" id="carrito-cerrar" aria-label="Cerrar carrito">✕</button>
+        </div>
+
+        <p class="carrito-vacio" id="carrito-vacio">Tu carrito está vacío. ¡Sumá algo lindo!</p>
+
+        <ul class="carrito-lista" id="carrito-lista" aria-label="Productos en el carrito"></ul>
+
+        <div class="carrito-pie">
+            <p class="carrito-total">
+                <span>TOTAL</span>
+                <strong id="carrito-total">$0</strong>
+            </p>
+            <button type="button" class="boton boton-bloque" id="carrito-comprar">FINALIZAR COMPRA</button>
+            <button type="button" class="boton-secundario" id="carrito-vaciar">Vaciar carrito</button>
+        </div>
+    </dialog>
+
+    <!-- Confirmación de compra simulada -->
+    <dialog class="modal" id="modal-compra" aria-labelledby="modal-titulo">
+        <p class="modal-onomatopeya" aria-hidden="true">¡KA-CHING!</p>
+        <h2 id="modal-titulo">¡Gracias por tu compra!</h2>
+        <p id="modal-detalle"></p>
+        <button type="button" class="boton" id="modal-cerrar">SEGUIR COMPRANDO</button>
+    </dialog>
+
+    <!-- Mensajes flotantes para el usuario -->
+    <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+            <a href="#inicio" class="logo">ZURIPANTIS</a>
+
+            <nav class="footer-nav" aria-label="Navegación del pie de página">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#resenas">Reseñas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <p>© 2026 ZURIPANTIS · Proyecto final Front-End · Talento Tech</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
