@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img"><defs>
+  <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="3" fill="#0f8f92"/>
+  </pattern>
+  
+</defs>
+<rect width="400" height="400" fill="#26c6c9"/>
+<rect width="400" height="400" fill="url(#halftone)" opacity=".55"/>
+<polygon points="200,20 222,70 276,46 262,98 318,104 276,138 330,170 270,178 300,226 244,212 238,266 200,226 162,266 156,212 100,226 130,178 70,170 124,138 82,104 138,98 124,46 178,70"
+  fill="#ffffff" opacity=".35"/><g transform="translate(8 10)"><path d="M110 90 L150 90 C 165 150 235 150 250 90 L290 90 L310 230 L90 230 Z" fill="#111111"/><rect x="86" y="228" width="228" height="44" fill="#111111"/></g>
+<path d="M110 90 L150 90 C 165 150 235 150 250 90 L290 90 L310 230 L90 230 Z" fill="#b9a2ff" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>
+<path d="M104 190 L296 190" stroke="#111111" stroke-width="4" stroke-dasharray="10 8"/>
+<rect x="86" y="228" width="228" height="44" rx="6" fill="#ffd426" stroke="#111111" stroke-width="6"/>
+<text x="200" y="258" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="20" text-anchor="middle" fill="#111111">ZURI</text><g transform="translate(300 330) rotate(-12)">
+<polygon points="0,-46 12,-20 42,-30 26,-4 52,12 22,18 26,48 0,30 -26,48 -22,18 -52,12 -26,-4 -42,-30 -12,-20" fill="#ffd426" stroke="#111111" stroke-width="4"/>
+<text y="8" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" text-anchor="middle" fill="#111111">¡WOW!</text></g></svg>

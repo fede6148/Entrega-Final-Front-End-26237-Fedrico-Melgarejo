@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img"><defs>
+  <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="3" fill="#f72573"/>
+  </pattern>
+  <pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="#ffffff"/><rect y="14" width="28" height="14" fill="#26c6c9"/></pattern>
+</defs>
+<rect width="400" height="400" fill="#ffb6d2"/>
+<rect width="400" height="400" fill="url(#halftone)" opacity=".55"/>
+<polygon points="200,20 222,70 276,46 262,98 318,104 276,138 330,170 270,178 300,226 244,212 238,266 200,226 162,266 156,212 100,226 130,178 70,170 124,138 82,104 138,98 124,46 178,70"
+  fill="#ffffff" opacity=".35"/><g transform="translate(8 10)"><path d="M92 96 L308 96 L316 190 C 286 206 252 250 240 304 L160 304 C 148 250 114 206 84 190 Z" fill="#111111"/></g>
+<path d="M92 96 L308 96 L316 190 C 286 206 252 250 240 304 L160 304 C 148 250 114 206 84 190 Z" fill="url(#p)" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>
+<rect x="92" y="96" width="216" height="20" rx="4" fill="#f72573" stroke="#111111" stroke-width="6"/>
+<path d="M190 116 q10 14 20 0" fill="none" stroke="#111111" stroke-width="4"/>
+<circle cx="200" cy="126" r="7" fill="#f72573" stroke="#111111" stroke-width="4"/><g transform="translate(300 330) rotate(-12)">
+<polygon points="0,-46 12,-20 42,-30 26,-4 52,12 22,18 26,48 0,30 -26,48 -22,18 -52,12 -26,-4 -42,-30 -12,-20" fill="#ffd426" stroke="#111111" stroke-width="4"/>
+<text y="8" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" text-anchor="middle" fill="#111111">¡XL!</text></g></svg>
