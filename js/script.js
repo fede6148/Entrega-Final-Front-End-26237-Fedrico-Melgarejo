@@ -5,6 +5,7 @@
    2. Filtros por colección
    3. Carrito de compras (localStorage, cantidades, total)
    4. Compra simulada
+   5. Validación y envío del formulario (Formspree)
    6. Menú mobile y mensajes al usuario
 ========================================================= */
 
@@ -65,6 +66,9 @@ const toast = document.getElementById("toast");
 const menuToggle = document.getElementById("menu-toggle");
 const navLista = document.getElementById("nav-lista");
 
+const formulario = document.getElementById("form-contacto");
+const formEstado = document.getElementById("form-estado");
+const formBoton = document.getElementById("form-enviar");
 
 
 /* =========================================================
@@ -377,6 +381,93 @@ botonComprar.addEventListener("click", () => {
 });
 
 botonCerrarModal.addEventListener("click", () => modalCompra.close());
+
+
+/* =========================================================
+   5. FORMULARIO DE CONTACTO
+========================================================= */
+
+const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Devuelve el mensaje de error de un campo, o "" si está bien
+function validarCampo(campo) {
+    const valor = campo.value.trim();
+
+    if (valor === "") {
+        return "Este campo es obligatorio.";
+    }
+    if (campo.id === "nombre" && valor.length < 2) {
+        return "El nombre tiene que tener al menos 2 letras.";
+    }
+    if (campo.id === "email" && !REGEX_EMAIL.test(valor)) {
+        return "Ingresá un correo válido, por ejemplo: nombre@email.com";
+    }
+    if (campo.id === "mensaje" && valor.length < 10) {
+        return "Contanos un poco más (mínimo 10 caracteres).";
+    }
+    return "";
+}
+
+function mostrarErrorCampo(campo) {
+    const error = validarCampo(campo);
+    const contenedorError = document.getElementById(`error-${campo.id}`);
+
+    contenedorError.textContent = error;
+    campo.classList.toggle("invalido", error !== "");
+    campo.setAttribute("aria-invalid", error !== "");
+
+    return error === "";
+}
+
+const campos = formulario.querySelectorAll("input, textarea");
+
+// Valida al salir de cada campo, y re-valida mientras corrige
+campos.forEach((campo) => {
+    campo.addEventListener("blur", () => mostrarErrorCampo(campo));
+    campo.addEventListener("input", () => {
+        if (campo.classList.contains("invalido")) mostrarErrorCampo(campo);
+    });
+});
+
+formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    // Validamos todos y enfocamos el primero con error
+    const camposInvalidos = [...campos].filter((campo) => !mostrarErrorCampo(campo));
+
+    if (camposInvalidos.length > 0) {
+        camposInvalidos[0].focus();
+        formEstado.textContent = "Revisá los campos marcados.";
+        formEstado.className = "form-estado mal";
+        return;
+    }
+
+    // Enviamos a Formspree con fetch para quedarnos en la página
+    formBoton.disabled = true;
+    formEstado.textContent = "Enviando…";
+    formEstado.className = "form-estado";
+
+    try {
+        const respuesta = await fetch(formulario.action, {
+            method: "POST",
+            body: new FormData(formulario),
+            headers: { Accept: "application/json" }
+        });
+
+        if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
+
+        formulario.reset();
+        formEstado.textContent = "¡Mensaje enviado! Te respondemos pronto.";
+        formEstado.className = "form-estado ok";
+        mostrarMensaje("¡Mensaje enviado!");
+    } catch (error) {
+        console.error("Error al enviar el formulario:", error);
+        formEstado.textContent = "No pudimos enviar el mensaje. Probá de nuevo en unos minutos.";
+        formEstado.className = "form-estado mal";
+    } finally {
+        formBoton.disabled = false;
+    }
+});
 
 
 /* =========================================================
