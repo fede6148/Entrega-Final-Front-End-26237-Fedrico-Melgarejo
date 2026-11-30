@@ -1,0 +1,16 @@
+{
+  "productos": [
+    { "id": 1, "nombre": "Bombacha Aurora", "descripcion": "Algodón con puntilla y moñito.", "precio": 7900, "categoria": "adulta", "imagen": "assets/img/productos/aurora.webp", "alt": "Bombacha de algodón rosa con puntilla y moño" },
+    { "id": 2, "nombre": "Bombacha Olivia", "descripcion": "Microfibra negra con encaje.", "precio": 6900, "categoria": "adulta", "imagen": "assets/img/productos/olivia.webp", "alt": "Bombacha negra de microfibra con bordes de encaje" },
+    { "id": 3, "nombre": "Culotte Rubí", "descripcion": "Encaje rojo, calce alto.", "precio": 8400, "categoria": "adulta", "imagen": "assets/img/productos/rubi-encaje.webp", "alt": "Culotte de encaje color rojo rubí" },
+    { "id": 4, "nombre": "Colaless Corazón Pop", "descripcion": "Estampa de corazones.", "precio": 6500, "categoria": "adulta", "imagen": "assets/img/productos/corazon-pop.svg", "alt": "Ilustración pop-art de colaless rosa con corazones" },
+    { "id": 5, "nombre": "Culotte Tiro Alto", "descripcion": "Algodón suave con encaje.", "precio": 8900, "categoria": "plus", "imagen": "assets/img/productos/culotte-tiro-alto.webp", "alt": "Culotte tiro alto de algodón rosa con encaje" },
+    { "id": 6, "nombre": "Culotte Primavera", "descripcion": "Estampado floral.", "precio": 7200, "categoria": "plus", "imagen": "assets/img/productos/primavera-floral.webp", "alt": "Culotte de algodón con estampado de flores pequeñas" },
+    { "id": 7, "nombre": "Culotte Rayas Retro", "descripcion": "Rayas turquesa, tiro alto.", "precio": 8500, "categoria": "plus", "imagen": "assets/img/productos/rayas-retro.svg", "alt": "Ilustración pop-art de culotte a rayas turquesa y blancas" },
+    { "id": 8, "nombre": "Vedetina Brisa", "descripcion": "Margaritas sobre turquesa.", "precio": 7500, "categoria": "juvenil", "imagen": "assets/img/productos/brisa.webp", "alt": "Vedetina turquesa con estampado de margaritas" },
+    { "id": 9, "nombre": "Top Deportivo Lila", "descripcion": "Sin aro, banda elástica.", "precio": 9900, "categoria": "juvenil", "imagen": "assets/img/productos/top-lila.svg", "alt": "Ilustración pop-art de top deportivo lila con banda amarilla" },
+    { "id": 10, "nombre": "Bombacha Lunares Sol", "descripcion": "Amarilla con lunares.", "precio": 6900, "categoria": "juvenil", "imagen": "assets/img/productos/lunares-sol.svg", "alt": "Ilustración pop-art de bombacha amarilla con lunares blancos" },
+    { "id": 11, "nombre": "Bombacha Estrellitas", "descripcion": "Algodón con estrellas.", "precio": 5900, "categoria": "infantil", "imagen": "assets/img/productos/estrellitas.svg", "alt": "Ilustración pop-art de bombacha infantil blanca con estrellas" },
+    { "id": 12, "nombre": "Bombacha Arcoíris", "descripcion": "Rayas de colores.", "precio": 5500, "categoria": "infantil", "imagen": "assets/img/productos/arcoiris.svg", "alt": "Ilustración pop-art de bombacha infantil con rayas arcoíris" }
+  ]
+}
