@@ -1086,6 +1086,96 @@ section {
 
 
 /* =========================================================
+   PÁGINA DEL CARRITO (carrito.html)
+========================================================= */
+.carrito-pagina {
+    background: var(--rosa-claro);
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0 22px,
+        rgba(255, 255, 255, 0.35) 22px 44px
+    );
+}
+
+.carrito-pagina-contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.carrito-pagina .carrito-lista {
+    padding: 0;
+    overflow: visible;
+    gap: 18px;
+}
+
+.carrito-pagina .carrito-vacio {
+    background: var(--blanco);
+    border: var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    font-size: 1.1rem;
+}
+
+.carrito-pagina .carrito-vacio a {
+    color: var(--rosa-oscuro);
+    text-decoration: underline;
+}
+
+.carrito-pagina .item-carrito {
+    grid-template-columns: 110px 1fr auto;
+    padding: 14px;
+    box-shadow: 5px 5px 0 var(--negro);
+}
+
+.carrito-pagina .item-carrito img {
+    width: 110px;
+    height: 110px;
+}
+
+.carrito-pagina .item-nombre {
+    font-size: 1.15rem;
+}
+
+.resumen {
+    position: sticky;
+    top: 110px;
+    background: var(--blanco);
+    border: var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transform: rotate(1deg);
+}
+
+.resumen h2 {
+    align-self: flex-start;
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+.resumen-fila {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    border-bottom: 2px dashed var(--negro);
+    padding-bottom: 8px;
+}
+
+a.carrito-boton {
+    color: var(--negro);
+}
+
+
+/* =========================================================
    MODAL DE COMPRA Y TOAST
 ========================================================= */
 .modal {
@@ -1249,6 +1339,15 @@ section {
         grid-template-columns: 1fr;
     }
 
+    .carrito-pagina-contenido {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resumen {
+        position: static;
+        transform: none;
+    }
+
     /* Contacto: pasa a una sola columna */
     .contacto-contenido {
         grid-template-columns: minmax(0, 1fr);
@@ -1317,6 +1416,15 @@ section {
 
     .formulario {
         transform: none;
+    }
+
+    .carrito-pagina .item-carrito {
+        grid-template-columns: 72px 1fr auto;
+    }
+
+    .carrito-pagina .item-carrito img {
+        width: 72px;
+        height: 72px;
     }
 
     .resenas-grid {
