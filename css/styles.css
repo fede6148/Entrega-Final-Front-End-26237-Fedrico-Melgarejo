@@ -507,6 +507,12 @@ section {
     color: var(--amarillo);
 }
 
+.productos-mas {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
 .estado-productos {
     font-weight: 700;
     margin-bottom: 16px;

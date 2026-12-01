@@ -55,7 +55,7 @@
             <nav class="nav" aria-label="Navegación principal">
                 <ul class="nav-lista" id="nav-lista">
                     <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="productos.html">Productos</a></li>
                     <li><a href="#resenas">Reseñas</a></li>
                     <li><a href="#nosotras">Nosotras</a></li>
                     <li><a href="#contacto">Contacto</a></li>
@@ -111,41 +111,38 @@
                 <ul class="categorias-lista">
                     <li class="categoria categoria-rosa">
                         <h3>Mujer adulta</h3>
-                        <a href="#productos" data-filtro="adulta">Ver colección</a>
+                        <a href="productos.html?categoria=adulta">Ver colección</a>
                     </li>
                     <li class="categoria categoria-turquesa">
                         <h3>Plus size</h3>
-                        <a href="#productos" data-filtro="plus">Ver colección</a>
+                        <a href="productos.html?categoria=plus">Ver colección</a>
                     </li>
                     <li class="categoria categoria-amarilla">
                         <h3>Juvenil</h3>
-                        <a href="#productos" data-filtro="juvenil">Ver colección</a>
+                        <a href="productos.html?categoria=juvenil">Ver colección</a>
                     </li>
                     <li class="categoria categoria-lila">
                         <h3>Infantil</h3>
-                        <a href="#productos" data-filtro="infantil">Ver colección</a>
+                        <a href="productos.html?categoria=infantil">Ver colección</a>
                     </li>
                 </ul>
             </div>
         </section>
 
 
-        <!-- PRODUCTOS (Flexbox, se cargan con fetch desde la API) -->
+        <!-- PRODUCTOS DESTACADOS (Flexbox, se cargan con fetch desde la API) -->
         <section id="productos" class="productos" aria-labelledby="productos-titulo">
             <div class="contenedor">
-                <h2 class="titulo-seccion" id="productos-titulo">PRODUCTOS</h2>
-
-                <div class="filtros" role="group" aria-label="Filtrar productos por colección">
-                    <button type="button" class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
-                    <button type="button" class="filtro" data-filtro="adulta" aria-pressed="false">Mujer adulta</button>
-                    <button type="button" class="filtro" data-filtro="plus" aria-pressed="false">Plus size</button>
-                    <button type="button" class="filtro" data-filtro="juvenil" aria-pressed="false">Juvenil</button>
-                    <button type="button" class="filtro" data-filtro="infantil" aria-pressed="false">Infantil</button>
-                </div>
+                <h2 class="titulo-seccion" id="productos-titulo">PRODUCTOS DESTACADOS</h2>
 
                 <p class="estado-productos" id="estado-productos" role="status">Cargando productos…</p>
 
-                <div class="productos-lista" id="productos-lista"></div>
+                <!-- data-vista="destacados": el script muestra solo los productos destacados -->
+                <div class="productos-lista" id="productos-lista" data-vista="destacados"></div>
+
+                <div class="productos-mas">
+                    <a href="productos.html" class="boton">VER TODOS LOS PRODUCTOS</a>
+                </div>
             </div>
         </section>
 
@@ -296,6 +293,7 @@
                 <strong id="carrito-total">$0</strong>
             </p>
             <button type="button" class="boton boton-bloque" id="carrito-comprar">FINALIZAR COMPRA</button>
+            <a href="carrito.html" class="boton-secundario">Ver carrito completo</a>
             <button type="button" class="boton-secundario" id="carrito-vaciar">Vaciar carrito</button>
         </div>
     </dialog>
@@ -322,7 +320,8 @@
             <nav class="footer-nav" aria-label="Navegación del pie de página">
                 <ul>
                     <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
                     <li><a href="#resenas">Reseñas</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                 </ul>

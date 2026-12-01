@@ -1,6 +1,9 @@
 /* =========================================================
    ZURIPANTIS — script.js
-   Maneja toda la interactividad de la página:
+   Un solo archivo para toda la interactividad del sitio.
+   Lo usan las tres páginas (index, productos y carrito):
+   cada parte se ejecuta solo si su HTML existe en la página.
+
    1. Carga de productos con fetch (API REST)
    2. Filtros por colección
    3. Carrito de compras (localStorage, cantidades, total)
@@ -42,11 +45,12 @@ let filtroActual = "todos";
 
 
 // ---------- ELEMENTOS DEL DOM ----------
+// Productos: en index muestra los destacados, en productos.html el catálogo completo
 const listaProductos = document.getElementById("productos-lista");
 const estadoProductos = document.getElementById("estado-productos");
 const botonesFiltro = document.querySelectorAll(".filtro");
-const linksCategoria = document.querySelectorAll(".categoria a[data-filtro]");
 
+// Carrito: panel lateral (index y productos) o página propia (carrito.html)
 const dialogCarrito = document.getElementById("carrito");
 const botonAbrirCarrito = document.getElementById("carrito-abrir");
 const botonCerrarCarrito = document.getElementById("carrito-cerrar");
@@ -56,6 +60,8 @@ const textoVacio = document.getElementById("carrito-vacio");
 const totalCarrito = document.getElementById("carrito-total");
 const botonComprar = document.getElementById("carrito-comprar");
 const botonVaciar = document.getElementById("carrito-vaciar");
+const tituloCarrito = document.getElementById("carrito-titulo");
+const unidadesCarrito = document.getElementById("carrito-unidades"); // solo en carrito.html
 
 const modalCompra = document.getElementById("modal-compra");
 const modalDetalle = document.getElementById("modal-detalle");
@@ -113,11 +119,21 @@ async function cargarProductos() {
     mostrarProductos();
 }
 
+// Elige qué productos mostrar según la página y el filtro activo
+function productosVisibles() {
+    // En el inicio (data-vista="destacados") solo van los marcados como destacados
+    if (listaProductos.dataset.vista === "destacados") {
+        return productos.filter((producto) => producto.destacado);
+    }
+    if (filtroActual === "todos") {
+        return productos;
+    }
+    return productos.filter((producto) => producto.categoria === filtroActual);
+}
+
 // Crea una card por producto y la agrega a la lista
 function mostrarProductos() {
-    const visibles = filtroActual === "todos"
-        ? productos
-        : productos.filter((producto) => producto.categoria === filtroActual);
+    const visibles = productosVisibles();
 
     listaProductos.innerHTML = "";
 
@@ -152,18 +168,21 @@ function mostrarProductos() {
 }
 
 // Un solo listener para todos los botones "Agregar" (delegación de eventos)
-listaProductos.addEventListener("click", (evento) => {
-    const boton = evento.target.closest(".boton-agregar");
-    if (!boton) return;
+if (listaProductos) {
+    listaProductos.addEventListener("click", (evento) => {
+        const boton = evento.target.closest(".boton-agregar");
+        if (!boton) return;
 
-    agregarAlCarrito(Number(boton.dataset.id));
-});
+        agregarAlCarrito(Number(boton.dataset.id));
+    });
+}
 
 
 /* =========================================================
    2. FILTROS POR COLECCIÓN
 ========================================================= */
 
+// Solo existen en productos.html
 function aplicarFiltro(filtro) {
     filtroActual = filtro;
 
@@ -173,17 +192,29 @@ function aplicarFiltro(filtro) {
         boton.setAttribute("aria-pressed", activo);
     });
 
-    mostrarProductos();
+    // Guarda el filtro en la URL (productos.html?categoria=plus) para poder compartirla
+    const url = new URL(window.location);
+    if (filtro === "todos") {
+        url.searchParams.delete("categoria");
+    } else {
+        url.searchParams.set("categoria", filtro);
+    }
+    history.replaceState(null, "", url);
+
+    if (productos.length > 0) mostrarProductos();
 }
 
 botonesFiltro.forEach((boton) => {
     boton.addEventListener("click", () => aplicarFiltro(boton.dataset.filtro));
 });
 
-// Las cards de "Elegí tu colección" llevan a Productos ya filtrado
-linksCategoria.forEach((link) => {
-    link.addEventListener("click", () => aplicarFiltro(link.dataset.filtro));
-});
+// Las tarjetas de "Elegí tu colección" del inicio llevan a productos.html?categoria=...
+function leerFiltroDeLaURL() {
+    const categoria = new URLSearchParams(window.location.search).get("categoria");
+    if (categoria && NOMBRES_CATEGORIA[categoria]) {
+        aplicarFiltro(categoria);
+    }
+}
 
 
 /* =========================================================
@@ -250,8 +281,16 @@ function eliminarDelCarrito(id) {
     if (item) {
         mostrarMensaje(`Quitaste ${item.nombre} del carrito`);
     }
-    // Si se borró el botón que tenía el foco, lo devolvemos al panel
-    botonCerrarCarrito.focus();
+    devolverFocoAlCarrito();
+}
+
+// Si se borró el botón que tenía el foco, lo devolvemos al carrito
+function devolverFocoAlCarrito() {
+    if (dialogCarrito && dialogCarrito.open) {
+        botonCerrarCarrito.focus();
+    } else if (tituloCarrito) {
+        tituloCarrito.focus();
+    }
 }
 
 function vaciarCarrito() {
@@ -273,6 +312,11 @@ function actualizarCarrito() {
 
     contador.textContent = cantidadTotal();
     totalCarrito.textContent = formatoPrecio.format(importeTotal());
+
+    if (unidadesCarrito) {
+        const unidades = cantidadTotal();
+        unidadesCarrito.textContent = `${unidades} ${unidades === 1 ? "producto" : "productos"}`;
+    }
 
     const vacio = carrito.length === 0;
     textoVacio.hidden = !vacio;
@@ -342,19 +386,21 @@ function enfocarControl(id, accion) {
     if (boton) boton.focus();
 }
 
-// Abrir y cerrar el panel del carrito
-botonAbrirCarrito.addEventListener("click", () => dialogCarrito.showModal());
-botonCerrarCarrito.addEventListener("click", () => dialogCarrito.close());
+// Abrir y cerrar el panel lateral (no existe en carrito.html)
+if (dialogCarrito) {
+    botonAbrirCarrito.addEventListener("click", () => dialogCarrito.showModal());
+    botonCerrarCarrito.addEventListener("click", () => dialogCarrito.close());
 
-// Click afuera del panel (en el fondo oscuro) lo cierra
-dialogCarrito.addEventListener("click", (evento) => {
-    if (evento.target === dialogCarrito) dialogCarrito.close();
-});
+    // Click afuera del panel (en el fondo oscuro) lo cierra
+    dialogCarrito.addEventListener("click", (evento) => {
+        if (evento.target === dialogCarrito) dialogCarrito.close();
+    });
+}
 
 botonVaciar.addEventListener("click", () => {
     vaciarCarrito();
     mostrarMensaje("Carrito vacío");
-    botonCerrarCarrito.focus();
+    devolverFocoAlCarrito();
 });
 
 
@@ -376,7 +422,7 @@ botonComprar.addEventListener("click", () => {
         "Te vamos a contactar para coordinar la entrega. (Compra simulada)";
 
     vaciarCarrito();
-    dialogCarrito.close();
+    if (dialogCarrito) dialogCarrito.close();
     modalCompra.showModal();
 });
 
@@ -419,55 +465,58 @@ function mostrarErrorCampo(campo) {
     return error === "";
 }
 
-const campos = formulario.querySelectorAll("input, textarea");
+// Solo en index.html, que es donde está el formulario
+if (formulario) {
+    const campos = formulario.querySelectorAll("input, textarea");
 
-// Valida al salir de cada campo, y re-valida mientras corrige
-campos.forEach((campo) => {
-    campo.addEventListener("blur", () => mostrarErrorCampo(campo));
-    campo.addEventListener("input", () => {
-        if (campo.classList.contains("invalido")) mostrarErrorCampo(campo);
-    });
-});
-
-formulario.addEventListener("submit", async (evento) => {
-    evento.preventDefault();
-
-    // Validamos todos y enfocamos el primero con error
-    const camposInvalidos = [...campos].filter((campo) => !mostrarErrorCampo(campo));
-
-    if (camposInvalidos.length > 0) {
-        camposInvalidos[0].focus();
-        formEstado.textContent = "Revisá los campos marcados.";
-        formEstado.className = "form-estado mal";
-        return;
-    }
-
-    // Enviamos a Formspree con fetch para quedarnos en la página
-    formBoton.disabled = true;
-    formEstado.textContent = "Enviando…";
-    formEstado.className = "form-estado";
-
-    try {
-        const respuesta = await fetch(formulario.action, {
-            method: "POST",
-            body: new FormData(formulario),
-            headers: { Accept: "application/json" }
+    // Valida al salir de cada campo, y re-valida mientras corrige
+    campos.forEach((campo) => {
+        campo.addEventListener("blur", () => mostrarErrorCampo(campo));
+        campo.addEventListener("input", () => {
+            if (campo.classList.contains("invalido")) mostrarErrorCampo(campo);
         });
+    });
 
-        if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
+    formulario.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
 
-        formulario.reset();
-        formEstado.textContent = "¡Mensaje enviado! Te respondemos pronto.";
-        formEstado.className = "form-estado ok";
-        mostrarMensaje("¡Mensaje enviado!");
-    } catch (error) {
-        console.error("Error al enviar el formulario:", error);
-        formEstado.textContent = "No pudimos enviar el mensaje. Probá de nuevo en unos minutos.";
-        formEstado.className = "form-estado mal";
-    } finally {
-        formBoton.disabled = false;
-    }
-});
+        // Validamos todos y enfocamos el primero con error
+        const camposInvalidos = [...campos].filter((campo) => !mostrarErrorCampo(campo));
+
+        if (camposInvalidos.length > 0) {
+            camposInvalidos[0].focus();
+            formEstado.textContent = "Revisá los campos marcados.";
+            formEstado.className = "form-estado mal";
+            return;
+        }
+
+        // Enviamos a Formspree con fetch para quedarnos en la página
+        formBoton.disabled = true;
+        formEstado.textContent = "Enviando…";
+        formEstado.className = "form-estado";
+
+        try {
+            const respuesta = await fetch(formulario.action, {
+                method: "POST",
+                body: new FormData(formulario),
+                headers: { Accept: "application/json" }
+            });
+
+            if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
+
+            formulario.reset();
+            formEstado.textContent = "¡Mensaje enviado! Te respondemos pronto.";
+            formEstado.className = "form-estado ok";
+            mostrarMensaje("¡Mensaje enviado!");
+        } catch (error) {
+            console.error("Error al enviar el formulario:", error);
+            formEstado.textContent = "No pudimos enviar el mensaje. Probá de nuevo en unos minutos.";
+            formEstado.className = "form-estado mal";
+        } finally {
+            formBoton.disabled = false;
+        }
+    });
+}
 
 
 /* =========================================================
@@ -522,5 +571,9 @@ function mostrarMensaje(texto) {
 /* =========================================================
    INICIO
 ========================================================= */
-actualizarCarrito();  // muestra lo guardado en localStorage
-cargarProductos();    // trae los productos de la API
+actualizarCarrito();  // muestra lo guardado en localStorage (en todas las páginas)
+
+if (listaProductos) {
+    leerFiltroDeLaURL(); // productos.html?categoria=...
+    cargarProductos();   // trae los productos de la API
+}
