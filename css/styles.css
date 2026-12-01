@@ -433,6 +433,16 @@ section {
     flex-direction: column;
     justify-content: space-between;
     box-shadow: 5px 5px 0 var(--negro);
+    transform: rotate(var(--giro, 0deg));
+    transition: transform 0.2s ease;
+}
+
+.categoria:nth-child(odd) { --giro: -2deg; }
+.categoria:nth-child(even) { --giro: 2deg; }
+
+.categoria:hover,
+.categoria:focus-within {
+    transform: rotate(0deg) scale(1.04);
 }
 
 .categoria h3 {
@@ -523,11 +533,23 @@ section {
     overflow: hidden;
     background-color: var(--blanco);
     box-shadow: 5px 5px 0 var(--negro);
-    transition: transform 0.2s ease;
+    transform: rotate(var(--giro, 0deg));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.producto-card:hover {
-    transform: translateY(-5px) rotate(-0.6deg);
+/* Inclinación tipo viñeta de cómic: cada tarjeta gira un poco distinto */
+.producto-card:nth-child(4n + 1) { --giro: -2deg; }
+.producto-card:nth-child(4n + 2) { --giro: 1.5deg; }
+.producto-card:nth-child(4n + 3) { --giro: -1deg; }
+.producto-card:nth-child(4n + 4) { --giro: 2deg; }
+
+/* Al pasar el mouse (o navegar con teclado) se endereza y "salta" */
+.producto-card:hover,
+.producto-card:focus-within {
+    transform: translateY(-6px) rotate(0deg) scale(1.02);
+    box-shadow: 9px 9px 0 var(--negro);
+    position: relative;
+    z-index: 1;
 }
 
 .producto-imagen {
@@ -627,6 +649,15 @@ section {
     flex-direction: column;
     gap: 10px;
     position: relative;
+    transform: rotate(var(--giro, 0deg));
+    transition: transform 0.2s ease;
+}
+
+.resena:nth-child(odd) { --giro: 1.5deg; }
+.resena:nth-child(even) { --giro: -1.5deg; }
+
+.resena:hover {
+    transform: rotate(0deg) scale(1.02);
 }
 
 /* Colita de globo de diálogo */
@@ -688,6 +719,7 @@ section {
     overflow: hidden;
     box-shadow: var(--sombra);
     background: var(--blanco);
+    transform: rotate(-1.5deg);
 }
 
 .multimedia-figura figcaption {
@@ -775,6 +807,7 @@ section {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    transform: rotate(1deg);
 }
 
 .campo {
@@ -1225,6 +1258,19 @@ section {
     .producto-card {
         flex-basis: 100%;
         max-width: 100%;
+    }
+
+    /* En pantallas chicas, inclinación más suave */
+    .producto-card:nth-child(odd),
+    .categoria:nth-child(odd),
+    .resena:nth-child(odd) { --giro: -1deg; }
+
+    .producto-card:nth-child(even),
+    .categoria:nth-child(even),
+    .resena:nth-child(even) { --giro: 1deg; }
+
+    .formulario {
+        transform: none;
     }
 
     .resenas-grid {
