@@ -247,6 +247,12 @@ section {
     color: var(--blanco);
 }
 
+/* Página en la que está el usuario */
+.nav-lista a[aria-current="page"] {
+    background-color: var(--negro);
+    color: var(--amarillo);
+}
+
 /* Botón hamburguesa (solo visible en mobile) */
 .menu-toggle {
     display: none;
@@ -407,6 +413,40 @@ section {
     border-radius: 50% 50% 50% 10%;
     box-shadow: var(--sombra-chica);
     transform: rotate(-8deg);
+}
+
+
+/* =========================================================
+   CABECERA DE PÁGINAS INTERNAS (productos y carrito)
+========================================================= */
+.cabecera-pagina {
+    padding: 50px 0;
+    background-color: var(--amarillo);
+    background-image:
+        radial-gradient(rgba(247, 37, 115, 0.35) 2px, transparent 2.5px),
+        linear-gradient(135deg, var(--amarillo-claro) 0%, var(--amarillo) 60%);
+    background-size: 18px 18px, 100% 100%;
+    border-bottom: var(--borde);
+}
+
+.cabecera-pagina h1 {
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 0.95;
+    color: var(--blanco);
+    -webkit-text-stroke: 2px var(--negro);
+    text-shadow: 5px 5px 0 var(--rosa);
+    margin-bottom: 10px;
+}
+
+.cabecera-pagina h1:focus {
+    outline: none;
+}
+
+.cabecera-pagina p {
+    font-weight: 700;
+    font-size: 1.1rem;
 }
 
 

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO básico -->
+    <title>Productos | ZURIPANTIS</title>
+    <meta name="description" content="Catálogo completo de ZURIPANTIS: bombachas, culottes y tops para mujer adulta, plus size, juvenil e infantil.">
+    <meta name="keywords" content="ropa interior femenina, lencería, bombachas, culottes, plus size, tienda online, ZURIPANTIS">
+    <meta name="author" content="Federico Melgarejo">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f72573">
+
+    <!-- Open Graph (vista previa al compartir el link) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Productos | ZURIPANTIS">
+    <meta property="og:description" content="Ropa interior femenina con color, comodidad y mucha personalidad.">
+    <meta property="og:image" content="assets/img/cartelera/og-image.jpg">
+    <meta property="og:locale" content="es_AR">
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- JavaScript (defer: se ejecuta cuando el HTML ya está cargado) -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Accesibilidad: saltar directo al contenido con el teclado -->
+    <a href="#contenido" class="saltar-contenido">Saltar al contenido</a>
+
+    <!-- =====================================================
+         HEADER + NAV
+    ====================================================== -->
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo" aria-label="ZURIPANTIS, ir al inicio">ZURIPANTIS</a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-expanded="false" aria-controls="nav-lista" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <ul class="nav-lista" id="nav-lista">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html" aria-current="page">Productos</a></li>
+                    <li><a href="index.html#resenas">Reseñas</a></li>
+                    <li><a href="index.html#nosotras">Nosotras</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <button class="carrito-boton" id="carrito-abrir" type="button" aria-haspopup="dialog" aria-controls="carrito">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26">
+                    <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="20" r="1.6" fill="currentColor"/>
+                    <circle cx="17" cy="20" r="1.6" fill="currentColor"/>
+                </svg>
+                <span class="sr-only">Carrito:</span>
+                <span class="carrito-contador" id="carrito-contador">0</span>
+                <span class="sr-only">productos</span>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+    <main id="contenido">
+
+        <!-- Cabecera de la página -->
+        <section class="cabecera-pagina" aria-labelledby="pagina-titulo">
+            <div class="contenedor">
+                <span class="etiqueta">COLECCIÓN 2026</span>
+                <h1 id="pagina-titulo">NUESTROS PRODUCTOS</h1>
+                <p>Elegí tu colección y sumá tus favoritos al carrito.</p>
+            </div>
+        </section>
+
+
+        <!-- CATÁLOGO COMPLETO (Flexbox, se carga con fetch desde la API) -->
+        <section id="productos" class="productos" aria-labelledby="productos-titulo">
+            <div class="contenedor">
+                <h2 class="titulo-seccion" id="productos-titulo">CATÁLOGO</h2>
+
+                <div class="filtros" role="group" aria-label="Filtrar productos por colección">
+                    <button type="button" class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="filtro" data-filtro="adulta" aria-pressed="false">Mujer adulta</button>
+                    <button type="button" class="filtro" data-filtro="plus" aria-pressed="false">Plus size</button>
+                    <button type="button" class="filtro" data-filtro="juvenil" aria-pressed="false">Juvenil</button>
+                    <button type="button" class="filtro" data-filtro="infantil" aria-pressed="false">Infantil</button>
+                </div>
+
+                <p class="estado-productos" id="estado-productos" role="status">Cargando productos…</p>
+
+                <div class="productos-lista" id="productos-lista"></div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         CARRITO (panel lateral)
+    ====================================================== -->
+    <dialog class="carrito" id="carrito" aria-labelledby="carrito-titulo">
+        <div class="carrito-cabecera">
+            <h2 id="carrito-titulo">TU CARRITO</h2>
+            <button type="button" class="cerrar" id="carrito-cerrar" aria-label="Cerrar carrito">✕</button>
+        </div>
+
+        <p class="carrito-vacio" id="carrito-vacio">Tu carrito está vacío. ¡Sumá algo lindo!</p>
+
+        <ul class="carrito-lista" id="carrito-lista" aria-label="Productos en el carrito"></ul>
+
+        <div class="carrito-pie">
+            <p class="carrito-total">
+                <span>TOTAL</span>
+                <strong id="carrito-total">$0</strong>
+            </p>
+            <button type="button" class="boton boton-bloque" id="carrito-comprar">FINALIZAR COMPRA</button>
+            <a href="carrito.html" class="boton-secundario">Ver carrito completo</a>
+            <button type="button" class="boton-secundario" id="carrito-vaciar">Vaciar carrito</button>
+        </div>
+    </dialog>
+
+    <!-- Confirmación de compra simulada -->
+    <dialog class="modal" id="modal-compra" aria-labelledby="modal-titulo">
+        <p class="modal-onomatopeya" aria-hidden="true">¡KA-CHING!</p>
+        <h2 id="modal-titulo">¡Gracias por tu compra!</h2>
+        <p id="modal-detalle"></p>
+        <button type="button" class="boton" id="modal-cerrar">SEGUIR COMPRANDO</button>
+    </dialog>
+
+    <!-- Mensajes flotantes para el usuario -->
+    <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+            <a href="index.html" class="logo">ZURIPANTIS</a>
+
+            <nav class="footer-nav" aria-label="Navegación del pie de página">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="index.html#resenas">Reseñas</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <p>© 2026 ZURIPANTIS · Proyecto final Front-End · Talento Tech</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
